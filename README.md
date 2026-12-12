@@ -1,5 +1,8 @@
 # FM-1 Polyphonic Sequencer — Embedded Audio Engineering
 
+**[Try the interactive browser application](https://novalenti-workbench.onrender.com/#sequencer)** — no installation required. This browser implementation complements the repository's original software.
+
+
 A hardware-oriented **C99** polyphonic sequencer and audio-system implementation targeting the M-VAVE FM-1 synthesizer (JieLi AC7911B8 architecture).
 
 **Created by Valentino Herrera** · C99 · Embedded systems · MIDI · Audio software · Testing
