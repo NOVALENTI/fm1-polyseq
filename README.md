@@ -1,6 +1,6 @@
-# FM-1 Polyphonic Sequencer — Embedded C Prototype
+# FM-1 Polyphonic Sequencer — Embedded Audio Engineering
 
-A hardware-oriented **C99** polyphonic sequencer and audio-system prototype targeting the M-VAVE FM-1 synthesizer (JieLi AC7911B8 architecture).
+A hardware-oriented **C99** polyphonic sequencer and audio-system implementation targeting the M-VAVE FM-1 synthesizer (JieLi AC7911B8 architecture).
 
 **Created by Valentino Herrera** · C99 · Embedded systems · MIDI · Audio software · Testing
 
@@ -19,6 +19,14 @@ make host
 
 See `Makefile` and `tests/` for other host checks. Hardware toolchains and board integration are not bundled.
 
+## Timing budget analysis
+
+```bash
+python tools/timing_budget.py --bpm 120 --polyphony 6 --gate 80
+```
+
+Calculates idealized sixteenth-note timing, gate duration, audio block duration, event throughput and queue capacity assumptions. This is a host-side analytical model, not a measured hardware benchmark.
+
 ## Engineering focus
 This project explores constrained software design: fixed memory allocation, note scheduling, clock/event queues, hardware abstraction, and testable embedded logic.
 
@@ -26,4 +34,4 @@ This project explores constrained software design: fixed memory allocation, note
 **Do not flash this code onto an M-VAVE FM-1 device.** Code comments identify unresolved USB-MIDI firmware-recovery integration and the risk of locking a device. Host simulation is the appropriate demonstration path until a safe rollback route is independently verified.
 
 ## Status
-**Engineering prototype**, not a finished commercial firmware release or validated hardware upgrade.
+Host-side development; physical device compatibility and safe flashing are not validated.
