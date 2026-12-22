@@ -4,7 +4,7 @@ A polyphonic step sequencer in C99 for a small synthesizer chip, written to run 
 
 [![FM-1 Polyseq step grid in the browser](https://raw.githubusercontent.com/NOVALENTI/NOVALENTI/main/workbench/img/sequencer.png)](https://novalenti-workbench.onrender.com/#sequencer)
 
-**[Play the browser version](https://novalenti-workbench.onrender.com/#sequencer)** to hear the idea. It is a separate program written with Web Audio. This repository is the embedded code.
+**[Play the browser version](https://novalenti-workbench.onrender.com/#sequencer)**, a hub of eight instruments you can swap mid-beat. It is a separate program written with Web Audio. This repository is the embedded code.
 
 > [!WARNING]
 > **Don’t flash this onto an M-VAVE FM-1.** USB recovery is unfinished and could lock the device. It has only been tested on a computer.
