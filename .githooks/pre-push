@@ -1,0 +1,8 @@
+#!/bin/sh
+# Checks for personal information before anything leaves this computer. Turn it on once with: git config core.hooksPath .githooks
+while read -r _ local _ remote; do
+  case "$local" in *[!0]*) ;; *) continue ;; esac
+  case "$remote" in *[!0]*) range="$remote..$local" ;; *) range="$local --not --remotes" ;; esac
+  git cat-file -e "$remote" 2>/dev/null || range="$local --not --remotes"
+  python3 "$(git rev-parse --show-toplevel)/tools/privacy_check.py" "$range" || { echo "Push stopped. Fix the lines above, or remove them from the commit."; exit 1; }
+done
