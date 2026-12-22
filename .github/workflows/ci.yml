@@ -4,11 +4,13 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
 jobs:
   host:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Host tests (strict C99, 3 suites)
         run: make host
       - name: Zero-malloc gate
@@ -19,7 +21,7 @@ jobs:
   target:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Fetch official JieLi Linux toolchain
         run: |
           mkdir -p /tmp/jieli
@@ -39,6 +41,6 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Build cross-compiler image
         run: docker build -f docker/Dockerfile.pi32v2 -t fm1-pi32v2 docker/
