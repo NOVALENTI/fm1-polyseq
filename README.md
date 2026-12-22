@@ -38,7 +38,7 @@ The timing tool is a calculation, not a hardware measurement.
 
 - **No memory allocation.** Every buffer has a fixed size, so playback can’t fail halfway through a song.
 - **One writer, one reader.** The timer and the audio callback share a queue that needs no lock.
-- **Whole numbers in the time-critical path.** Floating-point maths is kept to setup.
+- **Whole numbers in the time-critical path.** Floating-point math is kept to setup.
 - **Checked against the source.** Tests run the C port and the original C++ side by side.
 
 ## Credits
@@ -47,4 +47,4 @@ The FM engine in `fm/` is a port, not original work. It comes from msfa by Googl
 
 ## Rights
 
-Third-party code keeps its own licence. For everything else, © 2026 Valentino Herrera, all rights reserved. Contact [valentinoherreraofficial@gmail.com](mailto:valentinoherreraofficial@gmail.com).
+Third-party code keeps its own license. For everything else, © 2026 Valentino Herrera, all rights reserved. Contact [valentinoherreraofficial@gmail.com](mailto:valentinoherreraofficial@gmail.com).
