@@ -1,0 +1,13 @@
+FM-1 Polyphonic Sequencer
+
+The FM synthesis engine in fm/ is a C99 port of the msfa engine as maintained
+in Dexed. The unmodified reference sources used by the tests are in
+tests/refcheck/msfa_orig/.
+
+  msfa                 Copyright 2012-2013 Google Inc.            Apache License 2.0
+  Dexed modifications  Copyright 2016-2025 Pascal Gauthier        Apache License 2.0
+  Portamento           Copyright 2019 Jean Pierre Cimalando       Apache License 2.0
+  Tunings              Copyright 2019-2020 Paul Walker            MIT License
+
+Each file keeps its own copyright header, which takes precedence over this
+summary. Licence texts are in LICENSES/.

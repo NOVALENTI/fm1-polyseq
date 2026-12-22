@@ -86,16 +86,16 @@ build/fm_tables_test: tests/fm_tables_test.c $(FM_SRC) | build
 # Reference sources are vendored in tests/refcheck/ (verbatim upstream).
 build/fm_env_test: tests/fm_env_test.cc fm/fm_env.c | build
 	$(CC_HOST) $(CFLAGS) -DUNIT_TEST_HOST -c fm/fm_env.c -o build/fm_env_c.o
-	$(CXX_HOST) -std=c++11 -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST -Itests/refcheck -Ifm -I. -c tests/refcheck/msfa_orig/env.cc -o build/msfa_env_ref.o
-	$(CXX_HOST) -std=c++11 -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST -Itests/refcheck -Ifm -I. tests/fm_env_test.cc build/fm_env_c.o build/msfa_env_ref.o -o $@
+	$(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST -Itests/refcheck -Ifm -I. -c tests/refcheck/msfa_orig/env.cc -o build/msfa_env_ref.o
+	$(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST -Itests/refcheck -Ifm -I. tests/fm_env_test.cc build/fm_env_c.o build/msfa_env_ref.o -o $@
 
 # Bit-exact operator-kernel cross-check (+ original sine table impl).
 build/fm_kernel_test: tests/fm_kernel_test.cc fm/fm_sin.c fm/fm_op_kernel.c | build
 	$(CC_HOST) $(CFLAGS) -DUNIT_TEST_HOST -Ifm -c fm/fm_sin.c -o build/fm_sin_c.o
 	$(CC_HOST) $(CFLAGS) -DUNIT_TEST_HOST -Ifm -c fm/fm_op_kernel.c -o build/fm_kernel_c.o
-	$(CXX_HOST) -std=c++11 -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST -Itests/refcheck -c tests/refcheck/msfa_orig/sin.cc -o build/msfa_sin_ref.o
-	$(CXX_HOST) -std=c++11 -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST -Itests/refcheck -c tests/refcheck/msfa_orig/fm_op_kernel.cc -o build/msfa_kernel_ref.o
-	$(CXX_HOST) -std=c++11 -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST -Itests/refcheck -Ifm -I. tests/fm_kernel_test.cc build/fm_sin_c.o build/fm_kernel_c.o build/msfa_sin_ref.o build/msfa_kernel_ref.o -o $@ -lm
+	$(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST -Itests/refcheck -c tests/refcheck/msfa_orig/sin.cc -o build/msfa_sin_ref.o
+	$(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST -Itests/refcheck -c tests/refcheck/msfa_orig/fm_op_kernel.cc -o build/msfa_kernel_ref.o
+	$(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST -Itests/refcheck -Ifm -I. tests/fm_kernel_test.cc build/fm_sin_c.o build/fm_kernel_c.o build/msfa_sin_ref.o build/msfa_kernel_ref.o -o $@ -lm
 
 # Bit-exact core cross-check (threshold edges, fb carry, all algorithms).
 build/fm_core_test: tests/fm_core_test.cc fm/fm_core.c fm/fm_exp2.c | build
@@ -103,11 +103,11 @@ build/fm_core_test: tests/fm_core_test.cc fm/fm_core.c fm/fm_exp2.c | build
 	$(CC_HOST) $(CFLAGS) -DUNIT_TEST_HOST -Ifm -c fm/fm_exp2.c -o build/fm_cexp2_c.o
 	$(CC_HOST) $(CFLAGS) -DUNIT_TEST_HOST -Ifm -c fm/fm_sin.c -o build/fm_csin_c.o
 	$(CC_HOST) $(CFLAGS) -DUNIT_TEST_HOST -Ifm -c fm/fm_op_kernel.c -o build/fm_ckernel_c.o
-	$(CXX_HOST) -std=c++11 -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST $(REF_INC) -c tests/refcheck/msfa_orig/exp2.cc -o build/msfa_cexp2_ref.o
-	$(CXX_HOST) -std=c++11 -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST $(REF_INC) -c tests/refcheck/msfa_orig/sin.cc -o build/msfa_csin_ref.o
-	$(CXX_HOST) -std=c++11 -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST $(REF_INC) -c tests/refcheck/msfa_orig/fm_op_kernel.cc -o build/msfa_ckernel_ref.o
-	$(CXX_HOST) -std=c++11 -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST $(REF_INC) -c tests/refcheck/msfa_orig/fm_core.cc -o build/msfa_ccore_ref.o
-	$(CXX_HOST) -std=c++11 -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST $(REF_INC) -Wno-unused-private-field -Ifm -I. tests/fm_core_test.cc build/fm_ccore_c.o build/fm_cexp2_c.o build/fm_csin_c.o build/fm_ckernel_c.o build/msfa_cexp2_ref.o build/msfa_csin_ref.o build/msfa_ckernel_ref.o build/msfa_ccore_ref.o -o $@ -lm
+	$(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST $(REF_INC) -c tests/refcheck/msfa_orig/exp2.cc -o build/msfa_cexp2_ref.o
+	$(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST $(REF_INC) -c tests/refcheck/msfa_orig/sin.cc -o build/msfa_csin_ref.o
+	$(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST $(REF_INC) -c tests/refcheck/msfa_orig/fm_op_kernel.cc -o build/msfa_ckernel_ref.o
+	$(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST $(REF_INC) -c tests/refcheck/msfa_orig/fm_core.cc -o build/msfa_ccore_ref.o
+	$(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST $(REF_INC) -Wno-unused-private-field -Ifm -I. tests/fm_core_test.cc build/fm_ccore_c.o build/fm_cexp2_c.o build/fm_csin_c.o build/fm_ckernel_c.o build/msfa_cexp2_ref.o build/msfa_csin_ref.o build/msfa_ckernel_ref.o build/msfa_ccore_ref.o -o $@ -lm
 
 # Tight unit test for the integer amp-mod-sens curve vs libm exp().
 build/fm_curve_test: tests/fm_curve_test.c fm/fm_curve.c fm/fm_exp2.c | build
@@ -136,7 +136,7 @@ build/fullchain_test: tests/fullchain_test.c hal_shift_register.c sequencer.c au
 # Reference objects build WITHOUT -Werror (third-party code, newer-clang
 # warnings); our files and the test driver keep it.
 REF_INC := -Itests/refcheck
-REF_CXX := $(CXX_HOST) -std=c++11 -Wall -Wextra -Os -DUNIT_TEST_HOST $(REF_INC)
+REF_CXX := $(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Os -DUNIT_TEST_HOST $(REF_INC)
 build/fm_note_test: tests/fm_note_test.cc fm/fm_note.c | build
 	$(CC_HOST) $(CFLAGS) -DUNIT_TEST_HOST -Ifm -c fm/fm_env.c -o build/fm_venv_c.o
 	$(CC_HOST) $(CFLAGS) -DUNIT_TEST_HOST -Ifm -c fm/fm_lfo.c -o build/fm_vlfo_c.o
@@ -160,8 +160,8 @@ build/fm_note_test: tests/fm_note_test.cc fm/fm_note.c | build
 	$(REF_CXX) -c tests/refcheck/msfa_orig/pitchenv.cc -o build/msfa_vpenv_ref.o
 	$(REF_CXX) -c tests/refcheck/msfa_orig/porta.cpp -o build/msfa_vporta_ref.o
 	$(REF_CXX) -c tests/refcheck/msfa_orig/dx7note.cc -o build/msfa_vnote_ref.o
-	$(CXX_HOST) -std=c++11 -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST $(REF_INC) -Wno-unused-private-field -c tests/refcheck/ref_fb_zero.cc -o build/ref_fb_zero.o
-	$(CXX_HOST) -std=c++11 -Wall -Wextra -Werror -Wno-unused-private-field -Os -DUNIT_TEST_HOST $(REF_INC) -Ifm -I. tests/fm_note_test.cc build/fm_v*.o build/msfa_v*.o build/ref_fb_zero.o -o $@ -lm
+	$(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Werror -Os -DUNIT_TEST_HOST $(REF_INC) -Wno-unused-private-field -c tests/refcheck/ref_fb_zero.cc -o build/ref_fb_zero.o
+	$(CXX_HOST) -std=c++11 -include cstdint -include sstream -Wno-error=maybe-uninitialized -Wall -Wextra -Werror -Wno-unused-private-field -Os -DUNIT_TEST_HOST $(REF_INC) -Ifm -I. tests/fm_note_test.cc build/fm_v*.o build/msfa_v*.o build/ref_fb_zero.o -o $@ -lm
 
 # Probe-flash app variant (bring-up only): compile-checked, never run on host.
 build/app_probe.o: app_main.c | build
